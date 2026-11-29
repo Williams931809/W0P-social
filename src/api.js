@@ -14,3 +14,8 @@ export const posts=()=>api('/posts');
 export const publish=body=>api('/posts',{method:'POST',body:{body}});
 export const follow=userId=>api('/follows',{method:'POST',body:{userId}});
 export const block=userId=>api('/blocks',{method:'POST',body:{userId}});
+
+export const conversations=()=>api('/conversations');
+export const messages=recipientId=>api('/messages?with='+encodeURIComponent(recipientId));
+export const sendMessage=(recipientId,body)=>api('/messages',{method:'POST',body:{recipientId,body}});
+export const report=(userId,reason)=>api('/reports',{method:'POST',body:{userId,reason}});
