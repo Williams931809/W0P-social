@@ -1,0 +1,66 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS users (
+ id TEXT PRIMARY KEY,
+ email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+ password_hash TEXT NOT NULL,
+ password_salt TEXT NOT NULL,
+ display_name TEXT NOT NULL,
+ handle TEXT NOT NULL UNIQUE COLLATE NOCASE,
+ w0p_number TEXT NOT NULL UNIQUE CHECK (w0p_number GLOB 'W0P-[0-9][0-9][0-9][0-9][0-9][0-9][0-9]'),
+ bio TEXT NOT NULL DEFAULT '',
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS sessions (
+ token_hash TEXT PRIMARY KEY,
+ user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ expires_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+CREATE TABLE IF NOT EXISTS follows (
+ follower_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ followed_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY(follower_id, followed_id),
+ CHECK(follower_id <> followed_id)
+);
+CREATE TABLE IF NOT EXISTS posts (
+ id TEXT PRIMARY KEY,
+ author_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ body TEXT NOT NULL CHECK(length(body) BETWEEN 1 AND 2000),
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_posts_created ON posts(created_at DESC);
+CREATE TABLE IF NOT EXISTS post_likes (
+ user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ post_id TEXT NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
+ PRIMARY KEY(user_id,post_id)
+);
+CREATE TABLE IF NOT EXISTS comments (
+ id TEXT PRIMARY KEY,
+ post_id TEXT NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
+ author_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ body TEXT NOT NULL CHECK(length(body) BETWEEN 1 AND 1000),
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS messages (
+ id TEXT PRIMARY KEY,
+ sender_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ recipient_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ body TEXT NOT NULL CHECK(length(body) BETWEEN 1 AND 4000),
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ CHECK(sender_id <> recipient_id)
+);
+CREATE INDEX IF NOT EXISTS idx_messages_pair ON messages(sender_id,recipient_id,created_at);
+CREATE TABLE IF NOT EXISTS blocks (
+ blocker_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ blocked_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ PRIMARY KEY(blocker_id,blocked_id),
+ CHECK(blocker_id <> blocked_id)
+);
+CREATE TABLE IF NOT EXISTS reports (
+ id TEXT PRIMARY KEY,
+ reporter_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ target_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ reason TEXT NOT NULL,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
