@@ -26,3 +26,9 @@ export const resetPassword=(token,password)=>api('/auth/reset-password',{method:
 export const profile=()=>api('/profile');
 export const following=()=>api('/follows');
 export const unfollow=userId=>api('/follows',{method:'DELETE',body:{userId}});
+
+export const likePost=postId=>api('/posts/like',{method:'POST',body:{postId}});
+export const comments=postId=>api('/posts/comments?postId='+encodeURIComponent(postId));
+export const addComment=(postId,body)=>api('/posts/comments',{method:'POST',body:{postId,body}});
+export const notifications=()=>api('/notifications');
+export const markNotificationsRead=()=>api('/notifications/read',{method:'POST'});
