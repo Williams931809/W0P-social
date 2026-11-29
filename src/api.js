@@ -32,3 +32,6 @@ export const comments=postId=>api('/posts/comments?postId='+encodeURIComponent(p
 export const addComment=(postId,body)=>api('/posts/comments',{method:'POST',body:{postId,body}});
 export const notifications=()=>api('/notifications');
 export const markNotificationsRead=()=>api('/notifications/read',{method:'POST'});
+
+export async function uploadMedia(file,kind,recipientId=''){const response=await fetch('/api/media?kind='+encodeURIComponent(kind)+'&recipientId='+encodeURIComponent(recipientId),{method:'POST',credentials:'same-origin',headers:{'content-type':file.type},body:file});const data=await response.json().catch(()=>({error:'Upload failed'}));if(!response.ok)throw new Error(data.error||'Upload failed');return data}
+export const updateProfile=(displayName,bio)=>api('/profile',{method:'PATCH',body:{displayName,bio}});
