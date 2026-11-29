@@ -12,4 +12,6 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
+      - run: node --check worker/index.js
+      - run: node --test tests/*.test.mjs
       - run: npm run build
