@@ -22,3 +22,7 @@ export const report=(userId,reason)=>api('/reports',{method:'POST',body:{userId,
 
 export const requestPasswordReset=email=>api('/auth/forgot-password',{method:'POST',body:{email}});
 export const resetPassword=(token,password)=>api('/auth/reset-password',{method:'POST',body:{token,password}});
+
+export const profile=()=>api('/profile');
+export const following=()=>api('/follows');
+export const unfollow=userId=>api('/follows',{method:'DELETE',body:{userId}});
