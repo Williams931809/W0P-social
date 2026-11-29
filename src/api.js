@@ -19,3 +19,6 @@ export const conversations=()=>api('/conversations');
 export const messages=recipientId=>api('/messages?with='+encodeURIComponent(recipientId));
 export const sendMessage=(recipientId,body)=>api('/messages',{method:'POST',body:{recipientId,body}});
 export const report=(userId,reason)=>api('/reports',{method:'POST',body:{userId,reason}});
+
+export const requestPasswordReset=email=>api('/auth/forgot-password',{method:'POST',body:{email}});
+export const resetPassword=(token,password)=>api('/auth/reset-password',{method:'POST',body:{token,password}});
