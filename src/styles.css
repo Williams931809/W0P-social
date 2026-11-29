@@ -7,3 +7,11 @@
 .composer-card small,.form-error{color:#ba324a;font-size:12px}
 .logout-link{display:block;margin:16px auto;color:#e56b3d;font-size:13px;font-weight:700}
 .dark .composer-card{background:#302836;border-color:#493b49}.dark .composer-card textarea{color:white}
+
+/* Conversation stickers and targeted replies */
+.sticker-tray{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--surface,#fff);border-top:1px solid #eee}
+.sticker-tray button{font-size:26px;border:0;background:transparent;cursor:pointer;padding:5px}
+.reply-preview{padding:8px 14px;font-size:12px;border-left:3px solid #f58220;background:#fff4e8;color:#333;display:flex;justify-content:space-between;gap:12px}
+.reply-preview button,.reply-action{border:0;background:transparent;cursor:pointer;color:#a95612}
+.reply-action{display:block;font-size:11px;margin-top:5px;text-align:right}
+.quoted-message{border-left:3px solid #f58220;padding:4px 8px;margin-bottom:6px;font-size:12px;opacity:.8;overflow-wrap:anywhere}
